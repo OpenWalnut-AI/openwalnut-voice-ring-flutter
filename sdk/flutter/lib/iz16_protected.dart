@@ -120,6 +120,8 @@ class Iz16Ring with WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState state) =>
       _send(['life', state.name]);
 
+  bool _recovering = false;
+
   Future<Object?> call(
     String operation, [
     Map<String, Object?> options = const {},
@@ -129,6 +131,20 @@ class Iz16Ring with WidgetsBindingObserver {
         operation == 'open' ||
         operation == 'close')
       throw StateError('Unavailable operation');
+    if (operation == 'recoverRecording') {
+      if (_recovering) throw StateError('Recovery pending');
+      final args = Map<String, Object?>.of(options);
+      if (args['consent'] != true) {
+        throw ArgumentError('Recovery requires consent');
+      }
+      _recovering = true;
+      try {
+        await call('readHid');
+        return await call('resetHold', args);
+      } finally {
+        _recovering = false;
+      }
+    }
     return _invoke(operation, options);
   }
 
