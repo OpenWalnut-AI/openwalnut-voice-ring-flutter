@@ -1,0 +1,16 @@
+appId: com.example.izprobe
+---
+- launchApp:
+    clearState: false
+- extendedWaitUntil:
+    visible: "一键测试"
+    timeout: 20000
+- tapOn: "一键测试"
+- extendedWaitUntil:
+    visible: "重新测试"
+    timeout: 35000
+- assertVisible: ".*跳过.*"
+- tapOn: "导出报告"
+- extendedWaitUntil:
+    visible: ".*(Save to Files|存储到.*文件|存到.*文件|IZ16-Flutter).*"
+    timeout: 15000

@@ -1,0 +1,25 @@
+name: iz16_protected
+description: IZ16 BLE, health, touch, HID, motion and audio client for Android and iOS.
+version: 0.2.1
+publish_to: none
+environment:
+  sdk: ^3.8.0
+  flutter: '>=3.32.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  audioplayers: ^6.1.0
+  crypto: ^3.0.6
+  ffi: ^2.1.4
+  device_info_plus: ^12.3.0
+  flutter_reactive_ble: 5.4.2
+  path_provider: ^2.1.0
+  permission_handler: ^11.4.0
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: ai.walnut.iz16
+        pluginClass: Iz16Plugin
+      ios:
+        ffiPlugin: true

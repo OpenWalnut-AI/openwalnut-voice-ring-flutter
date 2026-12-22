@@ -1,0 +1,9 @@
+<plist version="1.0"><dict>
+<key>CFBundleExecutable</key><string>IZ16Core</string>
+<key>CFBundleIdentifier</key><string>ai.walnut.iz16core</string>
+<key>CFBundleName</key><string>IZ16Core</string>
+<key>CFBundlePackageType</key><string>FMWK</string>
+<key>CFBundleShortVersionString</key><string>0.2.1</string>
+<key>CFBundleVersion</key><string>1</string>
+<key>MinimumOSVersion</key><string>15.0</string>
+</dict></plist>
