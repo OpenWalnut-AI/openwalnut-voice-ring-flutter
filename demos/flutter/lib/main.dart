@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'package:path_provider/path_provider.dart';
 import 'package:flutter/widgets.dart';
 import 'package:iz16_protected/iz16_protected.dart';
 import 'package:webview_flutter/webview_flutter.dart';
@@ -81,7 +82,16 @@ class _LabState extends State<Lab> {
   Future<void> handle(String raw) async {
     final m = jsonDecode(raw);
     try {
-      if (m['op'] == 'export') {
+      if (m['op'] == 'demoLanguage') {
+        final folder = await getApplicationSupportDirectory();
+        final file = File('${folder.path}/demo-language');
+        final language = m['args']['language'];
+        if (language == 'en' || language == 'zh') {
+          await file.writeAsString(language as String);
+        }
+        final saved = await file.exists() ? await file.readAsString() : 'en';
+        send({'id': m['id'], 'value': saved});
+      } else if (m['op'] == 'export') {
         final file = File(
           '${Directory.systemTemp.path}/IZ16-Flutter-${DateTime.now().millisecondsSinceEpoch}.json',
         );

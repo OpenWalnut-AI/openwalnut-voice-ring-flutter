@@ -29,6 +29,7 @@ environment:
 # versions available, run `flutter pub outdated`.
 dependencies:
   # Use a registered plugin to avoid reusing device-only FFI assets on simulators.
+  path_provider: ^2.1.6
   path_provider_foundation: 2.5.1
   webview_flutter: 4.13.0
   share_plus: 10.1.4
