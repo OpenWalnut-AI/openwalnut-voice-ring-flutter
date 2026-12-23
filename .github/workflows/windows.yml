@@ -2,6 +2,12 @@ name: Windows desktop
 on:
   push:
     branches: [main, desktop]
+    paths-ignore:
+      - "**/*.md"
+      - "scripts/**"
+      - "demos/flutter/macos/**"
+      - "demos/flutter/test/**"
+      - "sdk/flutter/macos/**"
   workflow_dispatch:
 permissions:
   contents: read

@@ -16,6 +16,7 @@ Run from the repository root on macOS. Install Python 3, Node 24 and Google Chro
 ./scripts/build.sh test
 ./scripts/build.sh flutter-android
 ./scripts/build.sh flutter-ios
+./scripts/build.sh flutter-macos
 ```
 
 Run `./scripts/build.sh all` for the tests and all device builds. Browser checks use simulated responses. See `reports/` for test output. Keep the checkout on an external drive for local build outputs and caches. Set GRADLE_USER_HOME and PUB_CACHE separately when applicable.

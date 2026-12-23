@@ -29,3 +29,7 @@ subprojects {
     }
 }
 ```
+
+## Validation
+
+On macOS use `./scripts/build.sh flutter-macos` at the repository root. The Xcode targets include a compatibility script to verify each Flutter framework architecture individually with Xcode 27. Run `./scripts/build.sh test` for the simulated command suite, browser export checks and Dart desktop tests. On Windows run `flutter build windows --release` from demos/flutter. The Windows workflow builds the packaged offline check first and then builds the interactive app. Neither step establishes a physical BLE connection.
