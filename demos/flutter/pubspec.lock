@@ -232,13 +232,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "4.1.2"
-  iz16_protected:
-    dependency: "direct main"
-    description:
-      path: "../../sdk/flutter"
-      relative: true
-    source: path
-    version: "0.2.1"
   jni:
     dependency: transitive
     description:
@@ -327,6 +320,13 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.1.0"
+  openwalnut_voice_ring:
+    dependency: "direct main"
+    description:
+      path: "../../sdk/flutter"
+      relative: true
+    source: path
+    version: "0.2.1"
   package_config:
     dependency: transitive
     description:

@@ -33,7 +33,7 @@ dependencies:
   path_provider_foundation: 2.5.1
   webview_flutter: 4.13.0
   share_plus: 10.1.4
-  iz16_protected:
+  openwalnut_voice_ring:
     path: ../../sdk/flutter
   flutter:
     sdk: flutter

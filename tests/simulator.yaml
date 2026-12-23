@@ -12,5 +12,5 @@ appId: com.example.izprobe
 - assertVisible: ".*跳过.*"
 - tapOn: "导出报告"
 - extendedWaitUntil:
-    visible: ".*(Save to Files|存储到.*文件|存到.*文件|IZ16-Flutter).*"
+    visible: ".*(Save to Files|存储到.*文件|存到.*文件|OpenWalnutVoiceRing-Flutter).*"
     timeout: 15000

@@ -1,22 +1,22 @@
-# IZ16 Protected for Flutter 0.2.1
+# OpenWalnut Voice Ring Protected for Flutter 0.2.1
 
 The package exposes the JSON-compatible command interface. The original typed source client and raw packet API are private. Native libraries contain the compiled protocol and a bundled QuickJS interpreter. They run local bytecode only. Keep the QuickJS license with the SDK. No WebView or extra Flutter engine is required.
 
-1. Copy this entire folder into packages/iz16_protected in the host. Add the dependency below. Use Flutter 3.38.4 and Dart 3.10 or a compatible toolchain. Run flutter pub get and rebuild the app.
+1. Copy this entire folder into packages/openwalnut_voice_ring in the host. Add the dependency below. Use Flutter 3.38.4 and Dart 3.10 or a compatible toolchain. Run flutter pub get and rebuild the app.
 2. Android requires Java 17, compile SDK 36 and minimum SDK 24. Supported ABIs are arm64-v8a, armeabi-v7a and x86_64. Use the app build target. Grant nearby device permissions on Android 12+ or location on older phones.
-3. iOS requires CocoaPods, iOS 15 or newer and an arm64 device or Apple Silicon simulator. Set NSBluetoothAlwaysUsageDescription and PERMISSION_BLUETOOTH=1 for permission_handler_apple in the Podfile. Keep the embedded IZ16Core framework. For iOS 27 SDK builds use a host with UIScene support.
-4. Do not also install the original iz16_ring plugin or the add-to-app runtime. Open one session per account and subscribe before scanning. Provide your own UI for permissions and recording consent.
+3. iOS requires CocoaPods, iOS 15 or newer and an arm64 device or Apple Silicon simulator. Set NSBluetoothAlwaysUsageDescription and PERMISSION_BLUETOOTH=1 for permission_handler_apple in the Podfile. Keep the embedded OpenWalnutVoiceRingCore framework. For iOS 27 SDK builds use a host with UIScene support.
+4. Do not also install the original openwalnut_voice_ring plugin or the add-to-app runtime. Open one session per account and subscribe before scanning. Provide your own UI for permissions and recording consent.
 
 ```yaml
 dependencies:
-  iz16_protected:
-    path: packages/iz16_protected
+  openwalnut_voice_ring:
+    path: packages/openwalnut_voice_ring
 ```
 
 ```dart
-import 'package:iz16_protected/iz16_protected.dart';
+import 'package:openwalnut_voice_ring/openwalnut_voice_ring.dart';
 
-final ring = await Iz16Ring.open(accountId);
+final ring = await OpenWalnutVoiceRing.open(accountId);
 final subscription = ring.events.listen(handleEvent, onError: handleFailure);
 try {
   await ring.call('prepare', {'request': true});
@@ -45,8 +45,8 @@ The Flutter plugin registers the HID channel automatically. To route paired volu
 
 ```kotlin
 override fun dispatchKeyEvent(event: android.view.KeyEvent): Boolean {
-    val plugin = flutterEngine?.plugins?.get(ai.walnut.iz16.Iz16Plugin::class.java)
-        as? ai.walnut.iz16.Iz16Plugin
+    val plugin = flutterEngine?.plugins?.get(ai.walnut.owvr.OpenWalnutVoiceRingPlugin::class.java)
+        as? ai.walnut.owvr.OpenWalnutVoiceRingPlugin
     return plugin?.handleKey(event) == true || super.dispatchKeyEvent(event)
 }
 ```

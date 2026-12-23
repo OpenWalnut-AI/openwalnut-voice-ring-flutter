@@ -1,4 +1,4 @@
-package ai.walnut.iz16
+package ai.walnut.owvr
 
 import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothDevice
@@ -20,12 +20,12 @@ import androidx.core.content.ContextCompat
 import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodChannel
 
-/** Relays the paired IZ16's HID key while its Avo shortcut is armed. */
-internal class Iz16SnapBridge(
+/** Relays the paired OpenWalnutVoiceRing's HID key while its Avo shortcut is armed. */
+internal class OpenWalnutVoiceRingSnapBridge(
     private val context: Context,
     messenger: BinaryMessenger,
 ) {
-    private val channel = MethodChannel(messenger, "avo/iz16_snap")
+    private val channel = MethodChannel(messenger, "avo/owvr_snap")
     private val inputs = context.getSystemService(InputManager::class.java)
     private var session: MediaSession? = null
     private var address: String? = null
@@ -93,7 +93,7 @@ internal class Iz16SnapBridge(
         }
         if (ringAddress == null || volumeKey) return
 
-        session = MediaSession(context, "AvoIZ16Voice").apply {
+        session = MediaSession(context, "AvoOpenWalnutVoiceRingVoice").apply {
             setPlaybackState(
                 PlaybackState.Builder()
                     .setActions(PlaybackState.ACTION_PLAY or PlaybackState.ACTION_PLAY_PAUSE)

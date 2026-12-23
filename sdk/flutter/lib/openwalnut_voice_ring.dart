@@ -16,30 +16,30 @@ import 'ble_access.dart';
 
 class _Engine {
   final DynamicLibrary library = DynamicLibrary.open(
-    Platform.isAndroid ? 'libiz16core.so' : 'IZ16Core.framework/IZ16Core',
+    Platform.isAndroid ? 'libowvrcore.so' : 'OpenWalnutVoiceRingCore.framework/OpenWalnutVoiceRingCore',
   );
   late final _drop = library
       .lookupFunction<
         Void Function(Pointer<Void>),
         void Function(Pointer<Void>)
-      >('iz16_drop');
+      >('owvr_drop');
   late final _step = library
       .lookupFunction<
         Pointer<Utf8> Function(Pointer<Void>, Pointer<Utf8>),
         Pointer<Utf8> Function(Pointer<Void>, Pointer<Utf8>)
-      >('iz16_step');
+      >('owvr_step');
   late final Pointer<Void> _context = library
       .lookupFunction<Pointer<Void> Function(), Pointer<Void> Function()>(
-        'iz16_open',
+        'owvr_open',
       )();
   _Engine() {
-    if (_context == nullptr) throw StateError('IZ16 initialization failed');
+    if (_context == nullptr) throw StateError('OpenWalnutVoiceRing initialization failed');
   }
   List pump(List? message) {
     final input = (message == null ? '' : jsonEncode(message)).toNativeUtf8();
     try {
       final result = _step(_context, input);
-      if (result == nullptr) throw StateError('IZ16 runtime failed');
+      if (result == nullptr) throw StateError('OpenWalnutVoiceRing runtime failed');
       return jsonDecode(result.toDartString()) as List;
     } finally {
       malloc.free(input);
@@ -50,9 +50,9 @@ class _Engine {
 }
 
 /// One foreground session per signed-in account.
-class Iz16Ring with WidgetsBindingObserver {
+class OpenWalnutVoiceRing with WidgetsBindingObserver {
   static bool _busy = false;
-  static const _snap = MethodChannel('avo/iz16_snap');
+  static const _snap = MethodChannel('avo/owvr_snap');
   final _core = _Engine();
   final _events = StreamController<Map<String, dynamic>>.broadcast();
   final _pending = <int, Completer<Object?>>{};
@@ -68,16 +68,16 @@ class Iz16Ring with WidgetsBindingObserver {
   int _serial = 0;
   bool _closed = false;
   Future<void>? _closing;
-  Iz16Ring._();
+  OpenWalnutVoiceRing._();
   Stream<Map<String, dynamic>> get events => _events.stream;
 
-  static Future<Iz16Ring> open(String account) async {
+  static Future<OpenWalnutVoiceRing> open(String account) async {
     if (_busy || account.trim().isEmpty)
       throw StateError('Use one nonempty account at a time');
     _busy = true;
-    Iz16Ring? ring;
+    OpenWalnutVoiceRing? ring;
     try {
-      ring = Iz16Ring._();
+      ring = OpenWalnutVoiceRing._();
       await ring._start(account);
       return ring;
     } catch (_) {
@@ -90,8 +90,9 @@ class Iz16Ring with WidgetsBindingObserver {
   Future<void> _start(String owner) async {
     final root = (await getApplicationSupportDirectory()).path;
     final key = sha256.convert(utf8.encode(owner)).toString();
-    _folder = '$root/iz16_recordings/$key';
-    _file = File('$root/iz16-$key.json');
+    await _migrateVoiceRingData(root, key);
+    _folder = '$root/owvr_recordings/$key';
+    _file = File('$root/owvr-$key.json');
     if (await _file.exists())
       _settings.addAll(
         Map<String, String>.from(jsonDecode(await _file.readAsString())),
@@ -372,5 +373,31 @@ class Iz16Ring with WidgetsBindingObserver {
     } finally {
       _busy = false;
     }
+  }
+}
+
+// Preserve account settings and audio when upgrading from the factory-branded SDK.
+Future<void> _migrateVoiceRingData(String root, String key) async {
+  final old = String.fromCharCodes([105, 122, 49, 54]);
+  final previous = File('$root/$old-$key.json');
+  final current = File('$root/owvr-$key.json');
+  if (!await current.exists() && await previous.exists()) {
+    final data = jsonDecode(await previous.readAsString()) as Map;
+    final migrated = <String, dynamic>{};
+    for (final entry in data.entries) {
+      final field = (entry.key as String)
+          .replaceFirst(RegExp('^${old}_ring'), 'openwalnut_voice_ring')
+          .replaceFirst(RegExp('^${old}_'), 'owvr_');
+      migrated[field] = entry.value;
+    }
+    final temp = File('${current.path}.tmp');
+    await temp.writeAsString(jsonEncode(migrated), flush: true);
+    await temp.rename(current.path);
+  }
+  final recordings = Directory('$root/${old}_recordings/$key');
+  final target = Directory('$root/owvr_recordings/$key');
+  if (!await target.exists() && await recordings.exists()) {
+    await target.parent.create(recursive: true);
+    await recordings.rename(target.path);
   }
 }

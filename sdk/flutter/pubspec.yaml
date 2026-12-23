@@ -1,5 +1,5 @@
-name: iz16_protected
-description: IZ16 BLE, health, touch, HID, motion and audio client for Android and iOS.
+name: openwalnut_voice_ring
+description: OpenWalnut Voice Ring BLE, health, touch, HID, motion and audio client for Android and iOS.
 version: 0.2.1
 publish_to: none
 environment:
@@ -19,7 +19,7 @@ flutter:
   plugin:
     platforms:
       android:
-        package: ai.walnut.iz16
-        pluginClass: Iz16Plugin
+        package: ai.walnut.owvr
+        pluginClass: OpenWalnutVoiceRingPlugin
       ios:
         ffiPlugin: true

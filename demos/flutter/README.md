@@ -1,4 +1,4 @@
-# IZ16 Flutter demo
+# OpenWalnut Voice Ring Flutter demo
 
 [Entry point](lib/main.dart) · [Setup](../../README.md) · [API](../../docs/api.md) · [Device checklist](../../docs/device-checklist.md)
 
@@ -12,7 +12,7 @@ Clone the entire repository. The demo uses the protected SDK under `sdk/` and th
 
 ## Android
 
-[Download the test APK](https://github.com/OpenWalnut-AI/iz16-flutter/releases/download/demo-v0.2.1/IZ16-Flutter.apk) from this private repository or install your local build with `adb install -r artifacts/IZ16-Flutter.apk`. This is a debug build for device testing. Allow Nearby devices on Android 12 or newer. Older Android versions require location access and location services.
+[Download the test APK](https://github.com/OpenWalnut-AI/openwalnut-voice-ring-flutter/releases/download/demo-v0.3.0/OpenWalnutVoiceRing-Flutter.apk) from this private repository or install your local build with `adb install -r artifacts/OpenWalnutVoiceRing-Flutter.apk`. This is a debug build for device testing. Allow Nearby devices on Android 12 or newer. Older Android versions require location access and location services.
 
 ## iPhone
 
@@ -21,7 +21,7 @@ The build command checks compilation without signing. Open `demos/flutter/ios/Ru
 ## Device check
 
 1. Disconnect the ring from other apps and phones. Keep it awake and nearby.
-2. Tap **Scan**, select your IZ16 and check the battery and firmware. Use **Reconnect** for a saved ring.
+2. Tap **Scan**, select your OpenWalnut Voice Ring and check the battery and firmware. Use **Reconnect** for a saved ring.
 3. Tap **Run tests**. Enable the wear option only while wearing the ring. An empty history can cause a skipped check.
 4. Use **Manual checks** for gestures and feedback. Recording requires separate consent. **Recording recovery** restarts the ring and changes its touch mode.
 5. Export the JSON report before leaving. It contains check results without readings or audio. Tap **Disconnect** before trying another demo.

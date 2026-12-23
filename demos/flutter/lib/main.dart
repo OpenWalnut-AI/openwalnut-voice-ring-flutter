@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:path_provider/path_provider.dart';
 import 'package:flutter/widgets.dart';
-import 'package:iz16_protected/iz16_protected.dart';
+import 'package:openwalnut_voice_ring/openwalnut_voice_ring.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -19,7 +19,7 @@ class Lab extends StatefulWidget {
 
 class _LabState extends State<Lab> {
   late final WebViewController browser;
-  Iz16Ring? ring;
+  OpenWalnutVoiceRing? ring;
   StreamSubscription? events;
   String? failure;
   bool ready = false;
@@ -31,7 +31,7 @@ class _LabState extends State<Lab> {
 
   Future<void> start() async {
     try {
-      final client = await Iz16Ring.open('lab');
+      final client = await OpenWalnutVoiceRing.open('lab');
       if (!mounted) {
         await client.close();
         return;
@@ -40,7 +40,7 @@ class _LabState extends State<Lab> {
       browser = WebViewController();
       await browser.setJavaScriptMode(JavaScriptMode.unrestricted);
       await browser.addJavaScriptChannel(
-        'IZ16',
+        'OpenWalnutVoiceRing',
         onMessageReceived: (m) => handle(m.message),
       );
       await browser.setNavigationDelegate(
@@ -93,7 +93,7 @@ class _LabState extends State<Lab> {
         send({'id': m['id'], 'value': saved});
       } else if (m['op'] == 'export') {
         final file = File(
-          '${Directory.systemTemp.path}/IZ16-Flutter-${DateTime.now().millisecondsSinceEpoch}.json',
+          '${Directory.systemTemp.path}/OpenWalnutVoiceRing-Flutter-${DateTime.now().millisecondsSinceEpoch}.json',
         );
         await file.writeAsString(m['args']['report']);
         if (!mounted) return;

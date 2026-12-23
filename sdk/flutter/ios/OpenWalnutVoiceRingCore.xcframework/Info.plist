@@ -6,11 +6,11 @@
 	<array>
 		<dict>
 			<key>BinaryPath</key>
-			<string>IZ16Core.framework/IZ16Core</string>
+			<string>OpenWalnutVoiceRingCore.framework/OpenWalnutVoiceRingCore</string>
 			<key>LibraryIdentifier</key>
 			<string>ios-arm64</string>
 			<key>LibraryPath</key>
-			<string>IZ16Core.framework</string>
+			<string>OpenWalnutVoiceRingCore.framework</string>
 			<key>SupportedArchitectures</key>
 			<array>
 				<string>arm64</string>
@@ -20,11 +20,11 @@
 		</dict>
 		<dict>
 			<key>BinaryPath</key>
-			<string>IZ16Core.framework/IZ16Core</string>
+			<string>OpenWalnutVoiceRingCore.framework/OpenWalnutVoiceRingCore</string>
 			<key>LibraryIdentifier</key>
 			<string>ios-arm64-simulator</string>
 			<key>LibraryPath</key>
-			<string>IZ16Core.framework</string>
+			<string>OpenWalnutVoiceRingCore.framework</string>
 			<key>SupportedArchitectures</key>
 			<array>
 				<string>arm64</string>

@@ -1,4 +1,4 @@
-package ai.walnut.iz16
+package ai.walnut.owvr
 
 import android.view.KeyEvent
 import io.flutter.embedding.engine.plugins.FlutterPlugin
@@ -6,9 +6,9 @@ import io.flutter.embedding.engine.plugins.activity.ActivityAware
 import io.flutter.embedding.engine.plugins.activity.ActivityPluginBinding
 import io.flutter.plugin.common.BinaryMessenger
 
-class Iz16Plugin : FlutterPlugin, ActivityAware {
+class OpenWalnutVoiceRingPlugin : FlutterPlugin, ActivityAware {
     private lateinit var messenger: BinaryMessenger
-    private var bridge: Iz16SnapBridge? = null
+    private var bridge: OpenWalnutVoiceRingSnapBridge? = null
 
     fun handleKey(event: KeyEvent) = bridge?.handleKey(event) == true
 
@@ -17,7 +17,7 @@ class Iz16Plugin : FlutterPlugin, ActivityAware {
     }
 
     override fun onAttachedToActivity(binding: ActivityPluginBinding) {
-        bridge = Iz16SnapBridge(binding.activity, messenger)
+        bridge = OpenWalnutVoiceRingSnapBridge(binding.activity, messenger)
     }
 
     override fun onDetachedFromActivity() {

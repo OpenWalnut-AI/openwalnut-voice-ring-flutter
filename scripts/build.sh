@@ -15,7 +15,7 @@ case "$target" in
     dart analyze lib
     if [[ $target == flutter-android ]]; then
       (cd android && ./gradlew :app:assembleDebug)
-      cp build/app/outputs/flutter-apk/app-debug.apk "$LAB/artifacts/IZ16-Flutter.apk"
+      cp build/app/outputs/flutter-apk/app-debug.apk "$LAB/artifacts/OpenWalnutVoiceRing-Flutter.apk"
     else
       cd ios
       pod install
