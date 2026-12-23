@@ -1,5 +1,5 @@
 name: openwalnut_voice_ring
-description: OpenWalnut Voice Ring BLE, health, touch, HID, motion and audio client for Android and iOS.
+description: OpenWalnut Voice Ring BLE, health, touch, HID, motion and audio client for Android, iOS, macOS and Windows.
 version: 0.2.1
 publish_to: none
 environment:
@@ -13,6 +13,7 @@ dependencies:
   ffi: ^2.1.4
   device_info_plus: ^12.3.0
   flutter_reactive_ble: 5.4.2
+  universal_ble: 3.5.1
   path_provider: ^2.1.0
   permission_handler: ^11.4.0
 flutter:
@@ -22,4 +23,8 @@ flutter:
         package: ai.walnut.owvr
         pluginClass: OpenWalnutVoiceRingPlugin
       ios:
+        ffiPlugin: true
+      macos:
+        ffiPlugin: true
+      windows:
         ffiPlugin: true

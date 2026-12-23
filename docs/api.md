@@ -1,5 +1,7 @@
 # OpenWalnut Voice Ring Flutter API
 
+Supports Android, iOS, macOS and Windows x64. See [desktop setup and Android Gradle compatibility](../docs/desktop.md).
+
 Use one session per signed-in account. The host handles authentication, permissions, recording consent and cloud storage. Keep the entire platform payload under `sdk/` together.
 
 ## Integration

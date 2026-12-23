@@ -25,3 +25,5 @@ flutter_export_environment.sh
 *.p12
 *.p8
 **/.cxx/
+
+sdk/flutter/pubspec.lock

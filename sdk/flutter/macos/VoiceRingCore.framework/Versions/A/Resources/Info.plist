@@ -1,0 +1,8 @@
+<plist version="1.0"><dict>
+<key>CFBundleExecutable</key><string>VoiceRingCore</string>
+<key>CFBundleName</key><string>VoiceRingCore</string>
+<key>CFBundleIdentifier</key><string>ai.walnut.VoiceRingCore</string>
+<key>CFBundlePackageType</key><string>FMWK</string>
+<key>CFBundleShortVersionString</key><string>0.3.0</string>
+<key>CFBundleVersion</key><string>3</string>
+</dict></plist>

@@ -21,6 +21,9 @@ PODS:
   - share_plus (0.0.1):
     - Flutter
   - SwiftProtobuf (1.40.0)
+  - universal_ble (0.0.1):
+    - Flutter
+    - FlutterMacOS
   - webview_flutter_wkwebview (0.0.1):
     - Flutter
     - FlutterMacOS
@@ -34,6 +37,7 @@ DEPENDENCIES:
   - permission_handler_apple (from `.symlinks/plugins/permission_handler_apple/ios`)
   - reactive_ble_mobile (from `.symlinks/plugins/reactive_ble_mobile/darwin`)
   - share_plus (from `.symlinks/plugins/share_plus/ios`)
+  - universal_ble (from `.symlinks/plugins/universal_ble/darwin`)
   - webview_flutter_wkwebview (from `.symlinks/plugins/webview_flutter_wkwebview/darwin`)
 
 SPEC REPOS:
@@ -58,6 +62,8 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/reactive_ble_mobile/darwin"
   share_plus:
     :path: ".symlinks/plugins/share_plus/ios"
+  universal_ble:
+    :path: ".symlinks/plugins/universal_ble/darwin"
   webview_flutter_wkwebview:
     :path: ".symlinks/plugins/webview_flutter_wkwebview/darwin"
 
@@ -72,6 +78,7 @@ SPEC CHECKSUMS:
   reactive_ble_mobile: ea97709e18fa6f0b0592909725d7ae7e1c595b64
   share_plus: 50da8cb520a8f0f65671c6c6a99b3617ed10a58a
   SwiftProtobuf: c9ef0b0073de6709ffd874aa6095a4f50544f2d2
+  universal_ble: a322ebabee64f0ec27a313e89a5dd6967f37a60f
   webview_flutter_wkwebview: 8ebf4fded22593026f7dbff1fbff31ea98573c8d
 
 PODFILE CHECKSUM: ff68717d02d35390c05fb8544da36c6efb18c49a

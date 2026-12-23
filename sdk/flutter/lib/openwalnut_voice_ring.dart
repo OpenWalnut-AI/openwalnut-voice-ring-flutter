@@ -13,11 +13,19 @@ import 'package:flutter_reactive_ble/flutter_reactive_ble.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'ble_access.dart';
+import 'desktop_ble.dart';
 
 class _Engine {
-  final DynamicLibrary library = DynamicLibrary.open(
-    Platform.isAndroid ? 'libowvrcore.so' : 'OpenWalnutVoiceRingCore.framework/OpenWalnutVoiceRingCore',
-  );
+  final DynamicLibrary library = DynamicLibrary.open(switch (Platform
+      .operatingSystem) {
+    'android' => 'libowvrcore.so',
+    'ios' => 'OpenWalnutVoiceRingCore.framework/OpenWalnutVoiceRingCore',
+    'macos' =>
+      '${File(Platform.resolvedExecutable).parent.parent.path}/Frameworks/VoiceRingCore.framework/VoiceRingCore',
+    'windows' =>
+      '${File(Platform.resolvedExecutable).parent.path}/owvrcore.dll',
+    _ => throw UnsupportedError(Platform.operatingSystem),
+  });
   late final _drop = library
       .lookupFunction<
         Void Function(Pointer<Void>),
@@ -33,13 +41,15 @@ class _Engine {
         'owvr_open',
       )();
   _Engine() {
-    if (_context == nullptr) throw StateError('OpenWalnutVoiceRing initialization failed');
+    if (_context == nullptr)
+      throw StateError('OpenWalnutVoiceRing initialization failed');
   }
   List pump(List? message) {
     final input = (message == null ? '' : jsonEncode(message)).toNativeUtf8();
     try {
       final result = _step(_context, input);
-      if (result == nullptr) throw StateError('OpenWalnutVoiceRing runtime failed');
+      if (result == nullptr)
+        throw StateError('OpenWalnutVoiceRing runtime failed');
       return jsonDecode(result.toDartString()) as List;
     } finally {
       malloc.free(input);
@@ -61,6 +71,9 @@ class OpenWalnutVoiceRing with WidgetsBindingObserver {
   final _settings = <String, String>{};
   late final File _file;
   late final String _folder;
+  final DesktopBle? _desktop = Platform.isMacOS || Platform.isWindows
+      ? DesktopBle()
+      : null;
   late final _ble = FlutterReactiveBle();
   AudioPlayer? _player;
   StreamSubscription<void>? _completed;
@@ -88,7 +101,10 @@ class OpenWalnutVoiceRing with WidgetsBindingObserver {
   }
 
   Future<void> _start(String owner) async {
-    final root = (await getApplicationSupportDirectory()).path;
+    final root = (await getApplicationSupportDirectory()).path.replaceAll(
+      '\\',
+      '/',
+    );
     final key = sha256.convert(utf8.encode(owner)).toString();
     await _migrateVoiceRingData(root, key);
     _folder = '$root/owvr_recordings/$key';
@@ -98,7 +114,9 @@ class OpenWalnutVoiceRing with WidgetsBindingObserver {
         Map<String, String>.from(jsonDecode(await _file.readAsString())),
       );
     final info = DeviceInfoPlugin();
-    final phone = Platform.isAndroid
+    final phone = _desktop != null
+        ? Platform.operatingSystem
+        : Platform.isAndroid
         ? (await info.androidInfo).model
         : (await info.iosInfo).utsname.machine;
     WidgetsBinding.instance.addObserver(this);
@@ -206,6 +224,7 @@ class OpenWalnutVoiceRing with WidgetsBindingObserver {
   }
 
   Stream<dynamic> _listen(String kind, dynamic a) {
+    if (_desktop case final desktop?) return desktop.listen(kind, a);
     switch (kind) {
       case 'status':
         return _ble.statusStream.map((v) => v.name);
@@ -274,7 +293,8 @@ class OpenWalnutVoiceRing with WidgetsBindingObserver {
 
   File _clip(String path) {
     final f = File(path);
-    if (f.parent.path != _folder ||
+    if (f.parent.absolute.path.replaceAll('\\', '/') !=
+            Directory(_folder).absolute.path.replaceAll('\\', '/') ||
         !RegExp(r'^\d+\.wav(\.part)?$').hasMatch(f.uri.pathSegments.last))
       throw ArgumentError();
     return f;
@@ -283,11 +303,13 @@ class OpenWalnutVoiceRing with WidgetsBindingObserver {
   Future<dynamic> _request(String op, dynamic a) async {
     switch (op) {
       case 'permission':
+        if (_desktop case final desktop?) return desktop.permission(a);
         final p = await BleAccess.permission(request: a);
         return [p.granted, p.openSettings];
       case 'cancel':
         await _streams.remove(a)?.cancel();
       case 'services':
+        if (_desktop case final desktop?) return desktop.services(a);
         final services = await _ble.getDiscoveredServices(a);
         _channels.clear();
         return [
@@ -295,8 +317,10 @@ class OpenWalnutVoiceRing with WidgetsBindingObserver {
             [s.id.toString(), s.characteristics.map(_describe).toList()],
         ];
       case 'write':
+        if (_desktop case final desktop?) return desktop.write(a);
         await _channels[a[0]]!.write(List<int>.from(a[1]), withResponse: a[2]);
       case 'mtu':
+        if (_desktop case final desktop?) return desktop.capacity(a);
         return _ble.requestMtu(deviceId: a[0], mtu: a[1]);
       case 'snap':
         if (Platform.isAndroid) return _snap.invokeMethod(a[0], a[1]);
@@ -325,7 +349,7 @@ class OpenWalnutVoiceRing with WidgetsBindingObserver {
         final files = <List>[];
         await for (final f in Directory(_folder).list(followLinks: false)) {
           if (f is File && f.path.endsWith('.wav'))
-            files.add([f.path, await f.length()]);
+            files.add([f.path.replaceAll('\\', '/'), await f.length()]);
         }
         return files;
       case 'exists':

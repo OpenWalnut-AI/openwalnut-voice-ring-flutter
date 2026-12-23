@@ -7,9 +7,13 @@ import 'package:openwalnut_voice_ring/openwalnut_voice_ring.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:share_plus/share_plus.dart';
 
-void main() => runApp(
-  const Directionality(textDirection: TextDirection.ltr, child: Lab()),
-);
+import "desktop.dart";
+
+void main() => Platform.isMacOS || Platform.isWindows
+    ? runDesktop()
+    : runApp(
+        const Directionality(textDirection: TextDirection.ltr, child: Lab()),
+      );
 
 class Lab extends StatefulWidget {
   const Lab({super.key});

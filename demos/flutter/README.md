@@ -1,5 +1,7 @@
 # OpenWalnut Voice Ring Flutter demo
 
+Supports Android, iOS, macOS and Windows x64. See [desktop setup and Android Gradle compatibility](../../docs/desktop.md).
+
 [Entry point](lib/main.dart) · [Setup](../../README.md) · [API](../../docs/api.md) · [Device checklist](../../docs/device-checklist.md)
 
 Clone the entire repository. The demo uses the protected SDK under `sdk/` and the interface under `shared/`. Run these commands from the repository root. Choose the build target for your phone.

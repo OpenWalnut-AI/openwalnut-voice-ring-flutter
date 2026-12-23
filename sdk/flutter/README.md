@@ -1,5 +1,7 @@
 # OpenWalnut Voice Ring Protected for Flutter 0.2.1
 
+Supports Android, iOS, macOS and Windows x64. See [desktop setup and Android Gradle compatibility](../../docs/desktop.md).
+
 The package exposes the JSON-compatible command interface. The original typed source client and raw packet API are private. Native libraries contain the compiled protocol and a bundled QuickJS interpreter. They run local bytecode only. Keep the QuickJS license with the SDK. No WebView or extra Flutter engine is required.
 
 1. Copy this entire folder into packages/openwalnut_voice_ring in the host. Add the dependency below. Use Flutter 3.38.4 and Dart 3.10 or a compatible toolchain. Run flutter pub get and rebuild the app.

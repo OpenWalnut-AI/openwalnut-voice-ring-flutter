@@ -22,3 +22,13 @@ subprojects {
 tasks.register<Delete>("clean") {
     delete(rootProject.layout.buildDirectory)
 }
+
+// The desktop BLE dependency is also registered by Flutter on Android.
+// AGP 8 needs an explicit Kotlin plugin before its compilerOptions block.
+subprojects {
+    if (name == "universal_ble") {
+        pluginManager.withPlugin("com.android.library") {
+            pluginManager.apply("org.jetbrains.kotlin.android")
+        }
+    }
+}
