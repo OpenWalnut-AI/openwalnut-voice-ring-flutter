@@ -1,5 +1,7 @@
 # OpenWalnut Voice Ring Flutter API
 
+Follow the [feature guide](./features.md) for complete command and event flows.
+
 Supports Android, iOS, macOS and Windows x64. See [desktop setup and Android Gradle compatibility](../docs/desktop.md).
 
 Use one session per signed-in account. The host handles authentication, permissions, recording consent and cloud storage. Keep the entire platform payload under `sdk/` together.
@@ -64,6 +66,34 @@ override fun dispatchKeyEvent(event: android.view.KeyEvent): Boolean {
 Await `ring.call(operation, options)` (Future<Object?>). Use JSON-compatible Dart maps. Catch StateError for command failures and handle stream errors separately.
 
 Wait for open before issuing commands. Serialize calls except for stopping active work. After connection loss check `state`, then reconnect or scan if no ID is saved. Never retry destructive actions automatically. Stop active streams and close the session before switching accounts.
+
+## Integration examples
+
+Call this function from an async UI action after opening a session. Keep one `events` subscription for the lifetime of the view model. Deliver device and measurement events into that view model. On desktop, apply the platform's Bluetooth configuration before using the same Dart commands.
+
+```dart
+import 'package:openwalnut_voice_ring/openwalnut_voice_ring.dart';
+
+Future<List<Map<String, dynamic>>> syncFromSelection(
+  OpenWalnutVoiceRing ring,
+  String selectedId,
+) async {
+  final state = await ring.call('connect', {'id': selectedId});
+  if (state is! Map || state['connected'] != true) {
+    throw StateError('Could not connect to the selected ring.');
+  }
+
+  final result = await ring.call('syncHistory');
+  if (result is! List) throw StateError('Expected a history array.');
+  return result.map((row) => Map<String, dynamic>.from(row as Map)).toList();
+}
+
+Future<void> startOxygenCheck(OpenWalnutVoiceRing ring) async {
+  await ring.call('measure', {'kind': 'spo2', 'seconds': 30});
+}
+```
+
+Before starting an oxygen check, use `ring.events.listen` to handle `vitals` with `kind == 'spo2'`. Display `oxygen` only when a final event confirms completion and the percentage is valid. Release the subscription and await `ring.close()` when switching accounts. The [feature guide](./features.md) shows the discovery, sleep, touch and audio flows.
 
 ## Command reference
 
